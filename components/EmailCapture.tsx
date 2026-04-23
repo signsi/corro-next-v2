@@ -4,8 +4,7 @@ import { useState } from "react";
 
 type State = "idle" | "loading" | "success" | "error";
 
-const PHOTO =
-  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=80";
+const PHOTO = "/hero-photo.jpg";
 
 export default function EmailCapture() {
   const [email, setEmail] = useState("");

@@ -5,22 +5,19 @@ const STEPS = [
     n: "01",
     headline: "Dein Umfeld\nkennt dich.",
     text: "Nicht aus einem Profil – aus gemeinsamen Momenten, Gesprächen, echten Erlebnissen.",
-    image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
+    image: "/a1.jpg",
   },
   {
     n: "02",
     headline: "Jemand stellt\neuch vor.",
     text: "Jemand, der beide Seiten kennt, vermittelt bewusst – weil er weiss, dass es passt.",
-    image:
-      "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=80",
+    image: "/a2.jpg",
   },
   {
     n: "03",
     headline: "corro macht\nes sichtbar.",
     text: "Die Verbindung entsteht nicht zufällig – sondern durch echtes Vertrauen im Netzwerk.",
-    image:
-      "https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=800&q=80",
+    image: "/a3.jpg",
   },
 ];
 
