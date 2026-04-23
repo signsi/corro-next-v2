@@ -48,7 +48,7 @@ export default function HowItWorks() {
           </h2>
         </Reveal>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           {STEPS.map((step, i) => (
             <Reveal key={step.n} delay={i * 0.1}>
               <div
