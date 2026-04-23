@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import CircleGraph from "@/components/CircleGraph";
 
 const PROFILES = [
   {
@@ -34,13 +35,13 @@ const PROFILES = [
 ] as const;
 
 type Profile = (typeof PROFILES)[number];
+type Phase = "profiles" | "transition" | "circles";
 const DIRS = ["left", "right", "left"] as const;
 
-// Each card has its own resting tilt and slight x-drift so the stack looks organic
 const CARD_STYLE = [
-  { rotate: -4.5, x: 0 },   // Sophie
-  { rotate:  2.5, x: 6 },   // Laura
-  { rotate: -1.8, x: -5 },  // Luca
+  { rotate: -4.5, x: 0 },
+  { rotate:  2.5, x: 6 },
+  { rotate: -1.8, x: -5 },
 ] as const;
 
 function CardFace({ profile }: { profile: Profile }) {
@@ -128,11 +129,14 @@ function CardFace({ profile }: { profile: Profile }) {
 
 export default function HeroAnimation() {
   const prefersReduced = useReducedMotion();
+  const [phase, setPhase] = useState<Phase>("profiles");
   const [topIdx, setTopIdx] = useState(0);
   const exitDirRef = useRef<"left" | "right">("left");
 
+  // Auto-swipe cards in profiles phase
   useEffect(() => {
-    if (prefersReduced) return;
+    if (phase !== "profiles" || prefersReduced) return;
+    if (topIdx >= PROFILES.length) return;
 
     const t = setTimeout(() => {
       exitDirRef.current = DIRS[topIdx % DIRS.length];
@@ -140,14 +144,31 @@ export default function HeroAnimation() {
     }, 3200);
 
     return () => clearTimeout(t);
-  }, [topIdx, prefersReduced]);
+  }, [topIdx, phase, prefersReduced]);
 
-  // Loop back after last card exits
+  // After last card exits → brief pause → transition phase
   useEffect(() => {
-    if (topIdx < PROFILES.length) return;
-    const t = setTimeout(() => setTopIdx(0), 800);
+    if (phase !== "profiles" || topIdx < PROFILES.length) return;
+    const t = setTimeout(() => setPhase("transition"), 600);
     return () => clearTimeout(t);
-  }, [topIdx]);
+  }, [topIdx, phase]);
+
+  // Transition → circles
+  useEffect(() => {
+    if (phase !== "transition") return;
+    const t = setTimeout(() => setPhase("circles"), 2200);
+    return () => clearTimeout(t);
+  }, [phase]);
+
+  // Circles → loop back to profiles
+  useEffect(() => {
+    if (phase !== "circles") return;
+    const t = setTimeout(() => {
+      setTopIdx(0);
+      setPhase("profiles");
+    }, 6800);
+    return () => clearTimeout(t);
+  }, [phase]);
 
   if (prefersReduced) {
     return (
@@ -159,8 +180,8 @@ export default function HeroAnimation() {
 
   const exitX = exitDirRef.current === "left" ? -860 : 860;
   const exitRotate = exitDirRef.current === "left" ? -22 : 22;
-  const currentProfile = PROFILES[topIdx] ?? null;
-  const backCards = Array.from(PROFILES).slice(topIdx + 1, topIdx + 3);
+  const currentProfile = phase === "profiles" ? (PROFILES[topIdx] ?? null) : null;
+  const backCards = phase === "profiles" ? Array.from(PROFILES).slice(topIdx + 1, topIdx + 3) : [];
 
   return (
     <div className="relative flex h-full w-full items-center justify-center">
@@ -218,7 +239,53 @@ export default function HeroAnimation() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Transition text */}
+        <AnimatePresence>
+          {phase === "transition" && (
+            <motion.div
+              key="transition"
+              className="absolute inset-0 flex items-center justify-center"
+              style={{ zIndex: 20 }}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.06 }}
+              transition={{ duration: 0.55, ease: [0, 0, 0.2, 1] }}
+            >
+              <p
+                style={{
+                  fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
+                  fontWeight: 500,
+                  color: "var(--violet-950)",
+                  textAlign: "center",
+                  letterSpacing: "-0.025em",
+                  lineHeight: 1.25,
+                }}
+              >
+                ... reicht nicht.
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
       </div>
+
+      {/* Circles phase — fills the full right-column container */}
+      <AnimatePresence>
+        {phase === "circles" && (
+          <motion.div
+            key="circles"
+            className="absolute inset-0 flex items-center justify-center"
+            style={{ zIndex: 20, padding: "4rem 3rem" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
+            <CircleGraph theme="light" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

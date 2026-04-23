@@ -3,15 +3,24 @@ import Reveal from "@/components/Reveal";
 const STEPS = [
   {
     n: "01",
-    text: "Du bist Teil eines Netzwerks von Menschen, die dich kennen.",
+    headline: "Dein Umfeld\nkennt dich.",
+    text: "Nicht aus einem Profil – aus gemeinsamen Momenten, Gesprächen, echten Erlebnissen.",
+    image:
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
   },
   {
     n: "02",
-    text: "Diese Menschen verstehen, wie du bist – im Kontext des echten Lebens.",
+    headline: "Jemand stellt\neuch vor.",
+    text: "Jemand, der beide Seiten kennt, vermittelt bewusst – weil er weiss, dass es passt.",
+    image:
+      "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=80",
   },
   {
     n: "03",
-    text: "Sie bringen dich mit anderen zusammen, die für dich spannend sein könnten.",
+    headline: "corro macht\nes sichtbar.",
+    text: "Die Verbindung entsteht nicht zufällig – sondern durch echtes Vertrauen im Netzwerk.",
+    image:
+      "https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
@@ -28,76 +37,78 @@ export default function HowItWorks() {
       <div className="mx-auto max-w-[1520px]">
         <Reveal>
           <h2
-            className="mb-16 font-light"
+            className="mb-14"
             style={{
               fontSize: "clamp(2.2rem, 5.6vw, 4rem)",
-              lineHeight: 1.14,
-              letterSpacing: "-0.025em",
+              lineHeight: 1.1,
+              letterSpacing: "-0.03em",
               fontWeight: 400,
             }}
           >
-            Wie es funktioniert
+            Wie es
+            <br />
+            funktioniert.
           </h2>
         </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-3">
           {STEPS.map((step, i) => (
-            <Reveal key={step.n} delay={i * 0.12}>
+            <Reveal key={step.n} delay={i * 0.1}>
               <div
-                className="flex h-full flex-col"
                 style={{
-                  background: "var(--bg-secondary)",
-                  border: "1px solid var(--border-primary)",
+                  backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.02) 0%, transparent 28%, rgba(0,0,0,0.78) 100%), url(${step.image})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
                   borderRadius: "16px",
-                  padding: "2rem",
-                  minHeight: "240px",
-                  position: "relative",
+                  minHeight: "clamp(28rem, 34vw, 40rem)",
+                  padding: "1.75rem",
+                  display: "flex",
+                  flexDirection: "column",
                   overflow: "hidden",
+                  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)",
                 }}
               >
                 <span
-                  aria-hidden="true"
                   style={{
-                    fontSize: "6rem",
-                    fontWeight: 300,
-                    lineHeight: 1,
-                    letterSpacing: "-0.05em",
-                    color: "rgba(196, 181, 253, 0.14)",
-                    display: "block",
-                    userSelect: "none",
+                    fontSize: "0.75rem",
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    color: "rgba(255,255,255,0.55)",
+                    fontWeight: 600,
                   }}
                 >
                   {step.n}
                 </span>
-                <p
-                  style={{
-                    color: "var(--text-secondary)",
-                    lineHeight: 1.65,
-                    fontSize: "clamp(1.0625rem, 1.4vw, 1.1875rem)",
-                    marginTop: "auto",
-                    paddingTop: "1rem",
-                  }}
-                >
-                  {step.text}
-                </p>
+
+                <div style={{ marginTop: "auto" }}>
+                  <p
+                    style={{
+                      color: "#fff",
+                      fontSize: "clamp(1.75rem, 2.6vw, 2.5rem)",
+                      fontWeight: 600,
+                      lineHeight: 1.1,
+                      letterSpacing: "-0.025em",
+                      marginBottom: "0.875rem",
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {step.headline}
+                  </p>
+                  <p
+                    style={{
+                      color: "rgba(255,255,255,0.72)",
+                      fontSize: "clamp(0.9375rem, 1.1vw, 1rem)",
+                      lineHeight: 1.6,
+                      maxWidth: "26ch",
+                    }}
+                  >
+                    {step.text}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={0.35}>
-          <p
-            className="mt-12"
-            style={{
-              color: "var(--text-tertiary)",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              fontSize: "0.8125rem",
-            }}
-          >
-            Ohne Swipen · Ohne Optimieren · Ohne Druck
-          </p>
-        </Reveal>
       </div>
     </section>
   );
